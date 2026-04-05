@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ireland 2026 — Where Should We Stay?</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #f5f0eb;
+    color: #2c2c2c;
+    line-height: 1.6;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, #1a3a0a 0%, #2d5016 30%, #4a7c28 60%, #2d5016 100%);
+    color: white;
+    padding: 80px 40px 64px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23fff' fill-opacity='.04'%3E%3Cpath d='M50 50c0-5.52 4.48-10 10-10s10 4.48 10 10-4.48 10-10 10c0 5.52-4.48 10-10 10s-10-4.48-10-10 4.48-10 10-10zM10 10c0-5.52 4.48-10 10-10s10 4.48 10 10-4.48 10-10 10c0 5.52-4.48 10-10 10S0 25.52 0 20s4.48-10 10-10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.4em;
+    font-weight: 700;
+    position: relative;
+    letter-spacing: -0.02em;
+  }
+  .hero .subtitle {
+    font-size: 1.2em;
+    font-weight: 300;
+    opacity: 0.92;
+    position: relative;
+    margin-top: 4px;
+  }
+  .hero .dates {
+    margin-top: 20px;
+    font-size: 0.95em;
+    opacity: 0.7;
+    position: relative;
+  }
+  .trip-info {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 24px;
+    position: relative;
+    flex-wrap: wrap;
+  }
+  .info-pill {
+    background: rgba(255,255,255,0.13);
+    padding: 8px 20px;
+    border-radius: 24px;
+    font-size: 0.88em;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  /* ===== CONTAINER ===== */
+  .container { max-width: 900px; margin: 0 auto; padding: 40px 24px 60px; }
+
+  /* ===== ITINERARY BAR ===== */
+  .itin-bar {
+    display: flex;
+    gap: 0;
+    margin: -30px auto 20px;
+    position: relative;
+    z-index: 10;
+    max-width: 720px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .itin-stop {
+    flex: 1;
+    text-align: center;
+    padding: 18px 10px;
+    background: white;
+    text-decoration: none;
+    color: #2d5016;
+    font-weight: 600;
+    font-size: 0.92em;
+    transition: background 0.2s;
+    border-right: 1px solid #eee;
+  }
+  .itin-stop:last-child { border-right: none; }
+  .itin-stop:hover { background: #f8f5f0; }
+  .itin-stop .stop-sub {
+    display: block;
+    font-weight: 400;
+    font-size: 0.8em;
+    color: #999;
+    margin-top: 2px;
+  }
+
+  /* ===== INTRO NOTE ===== */
+  .intro-note {
+    background: white;
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    font-size: 0.93em;
+    color: #666;
+    line-height: 1.7;
+    text-align: center;
+  }
+  .intro-note strong { color: #2d5016; }
+
+  /* ===== LOCATION SECTIONS ===== */
+  .loc-header {
+    margin: 52px 0 8px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid #4a7c28;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .loc-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2em;
+    color: #2d5016;
+  }
+  .loc-header .nights {
+    font-size: 0.86em;
+    color: #999;
+  }
+  .loc-desc {
+    font-size: 0.9em;
+    color: #888;
+    margin-bottom: 20px;
+  }
+
+  .cat-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15em;
+    color: #5a4a3a;
+    margin: 28px 0 14px;
+    padding-left: 14px;
+    border-left: 4px solid #c8a96e;
+  }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.05);
+    margin-bottom: 18px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.09);
+  }
+
+  .card-vis {
+    height: 170px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .card-vis .icon { font-size: 3em; opacity: 0.25; color: white; }
+  .card-vis .name-overlay {
+    position: absolute;
+    bottom: 14px;
+    left: 18px;
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45em;
+    font-weight: 700;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    max-width: 55%;
+    line-height: 1.2;
+  }
+  .card-vis .photos-link {
+    position: absolute;
+    bottom: 12px;
+    right: 14px;
+    background: rgba(0,0,0,0.55);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 7px;
+    font-size: 0.78em;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.2s;
+  }
+  .photos-link:hover { background: rgba(0,0,0,0.8); }
+  .photos-link svg { width: 13px; height: 13px; }
+
+  .bg-bally { background: linear-gradient(135deg, #152d4a, #3a7ab0, #0f3050); }
+  .bg-glenlo { background: linear-gradient(135deg, #4a3a14, #a89040, #5a4a1a); }
+  .bg-quay { background: linear-gradient(135deg, #1a4a58, #56a8b8, #0e3a48); }
+  .bg-caher { background: linear-gradient(135deg, #3a2a1a, #7a6a4a, #2a1a0a); }
+  .bg-carraig { background: linear-gradient(135deg, #1a2e0e, #4a7030, #0e1e06); }
+  .bg-cahernane { background: linear-gradient(135deg, #4a1230, #985070, #3a0a20); }
+  .bg-ballyseede { background: linear-gradient(135deg, #2e2010, #6a5838, #1e1008); }
+  .bg-castlelodge { background: linear-gradient(135deg, #0e4018, #38a058, #063010); }
+  .bg-kerry { background: linear-gradient(135deg, #3a3010, #8a7a38, #2a2008); }
+  .bg-clontarf { background: linear-gradient(135deg, #1a0e2e, #584088, #100820); }
+  .bg-barbers { background: linear-gradient(135deg, #2e3a14, #6a7a3a, #1e2a0a); }
+  .bg-kilronan { background: linear-gradient(135deg, #6a2818, #b85838, #4a1808); }
+  .bg-num31 { background: linear-gradient(135deg, #0e1830, #385888, #061020); }
+
+  .card-body { padding: 22px 26px 26px; }
+
+  .badges { display: flex; gap: 7px; margin-bottom: 12px; flex-wrap: wrap; }
+  .badge {
+    font-size: 0.7em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 5px;
+  }
+  .badge.castle { background: #f0e6d3; color: #8a6914; }
+  .badge.bb { background: #e3efd8; color: #4a7c28; }
+  .badge.rental { background: #d8e8f0; color: #2a6080; }
+  .badge.manor { background: #f0d8e8; color: #7a2a5a; }
+  .badge.pick { background: #2d5016; color: white; }
+  .badge.splurge { background: #1a3a5c; color: white; }
+  .badge.group { background: #5a3a1a; color: white; }
+
+  .loc-tag { font-size: 0.82em; color: #aaa; margin-bottom: 10px; }
+  .card-body p { font-size: 0.92em; color: #555; line-height: 1.7; margin-bottom: 14px; }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid #f0ebe4;
+  }
+  .info-cell {
+    background: #faf8f5;
+    padding: 9px 12px;
+    border-radius: 7px;
+  }
+  .info-cell .lbl {
+    font-size: 0.68em;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #bbb;
+    margin-bottom: 1px;
+  }
+  .info-cell .val { font-size: 0.88em; font-weight: 600; color: #333; }
+  .info-cell .val.price { color: #2d5016; }
+
+  .card-btns { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; align-items: center; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-size: 0.84em;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.15s;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-go { background: #2d5016; color: white; }
+  .btn-go:hover { background: #3f6b20; }
+  .btn-alt { background: #f0ebe4; color: #5a4a3a; }
+  .btn-alt:hover { background: #e0d8ce; }
+
+  /* Vote button */
+  .btn-vote {
+    background: none;
+    border: 2px solid #ddd;
+    color: #999;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.84em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Inter', sans-serif;
+  }
+  .btn-vote:hover { border-color: #c8a96e; color: #c8a96e; }
+  .btn-vote.voted {
+    background: #fef9f0;
+    border-color: #c8a96e;
+    color: #8a6914;
+  }
+  .btn-vote .heart { font-size: 1.1em; transition: transform 0.3s; }
+  .btn-vote.voted .heart { transform: scale(1.25); }
+  .vote-count {
+    font-size: 0.8em;
+    color: #bbb;
+    margin-left: 4px;
+  }
+
+  /* ===== RECS ===== */
+  .recs {
+    margin-top: 52px;
+    padding: 30px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.05);
+  }
+  .recs h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35em;
+    color: #2d5016;
+    margin-bottom: 18px;
+  }
+  .rec {
+    padding: 14px 0;
+    border-bottom: 1px solid #f0ebe4;
+  }
+  .rec:last-child { border-bottom: none; }
+  .rec .rec-name { font-weight: 600; color: #2d5016; font-size: 0.93em; margin-bottom: 3px; }
+  .rec .rec-desc { font-size: 0.88em; color: #777; line-height: 1.6; }
+
+  .footer {
+    text-align: center;
+    padding: 44px 24px;
+    color: #ccc;
+    font-size: 0.8em;
+  }
+
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 2.2em; }
+    .hero { padding: 52px 20px 48px; }
+    .itin-bar { flex-direction: column; margin: -22px 16px 20px; border-radius: 12px; }
+    .itin-stop { border-right: none; border-bottom: 1px solid #eee; }
+    .itin-stop:last-child { border-bottom: none; }
+    .card-body { padding: 18px; }
+    .info-grid { grid-template-columns: 1fr 1fr; }
+    .loc-header { flex-direction: column; gap: 2px; }
+    .btn-vote { margin-left: 0; margin-top: 4px; }
+    .card-btns { justify-content: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Ireland 2026</h1>
+  <div class="subtitle">Where Should We Stay?</div>
+  <div class="dates">July 7 &ndash; 14 &middot; 3 Couples + Baby</div>
+  <div class="trip-info">
+    <span class="info-pill">$150&ndash;250 / room / night</span>
+    <span class="info-pill">Castles & B&amp;Bs</span>
+  </div>
+</div>
+
+<div class="container">
+
+<div class="itin-bar">
+  <a href="#galway" class="itin-stop">Galway<span class="stop-sub">Jul 7&ndash;10 &middot; 3 nights</span></a>
+  <a href="#killarney" class="itin-stop">Killarney<span class="stop-sub">Jul 10&ndash;12 &middot; 2 nights</span></a>
+  <a href="#dublin" class="itin-stop">Dublin<span class="stop-sub">Jul 12&ndash;14 &middot; 2 nights</span></a>
+</div>
+
+<div class="intro-note">
+  Here are the top options for each stop. <strong>Click the heart on any place you like</strong> so we can see where everyone's leaning. Check out the photos &amp; websites, and let's lock these in soon &mdash; July fills up fast!
+</div>
+
+<!-- ==================== GALWAY ==================== -->
+<div id="galway">
+<div class="loc-header">
+  <h2>Galway</h2>
+  <span class="nights">3 nights &middot; Jul 7&ndash;10</span>
+</div>
+<p class="loc-desc">Base for Kylemore Abbey, Galway city, and the Cliffs of Moher day trip.</p>
+
+<div class="cat-label">Castle Hotels</div>
+
+<div class="card" data-id="glenlo">
+  <div class="card-vis bg-glenlo">
+    <span class="icon">&#127984;</span>
+    <span class="name-overlay">Glenlo Abbey Hotel &amp; Estate</span>
+    <a class="photos-link" href="https://www.glenloabbeyhotel.ie" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg> Photos</a>
+  </div>
+  <div class="card-body">
+    <div class="badges"><span class="badge pick">Top Pick</span><span class="badge castle">Castle Hotel</span></div>
+    <div class="loc-tag">Bushypark &mdash; 10 min from Galway city centre</div>
+    <p>Five-star hotel on a 138-acre lakeside estate. Golf course, falconry, fishing, Lough Corrib views. On-site apartments that sleep six for a group option. Closest castle hotel to the city &mdash; nightlife and restaurants are 10 minutes away.</p>
+    <div class="info-grid">
+      <div class="info-cell"><div class="lbl">Price</div><div class="val price">~$200&ndash;350 / night</div></div>
+      <div class="info-cell"><div class="lbl">Rooms</div><div class="val">3 rooms or group apt</div></div>
+      <div class="info-cell"><div class="lbl">Vibe</div><div class="val">5-star lakeside estate</div></div>
+      <div class="info-cell"><div class="lbl">Bonus</div><div class="val">Golf, falconry, fishing</div></div>
+    </div>
+    <div class="card-btns">
+      <a class="btn btn-go" href="https://www.glenloabbeyhotel.ie" target="_blank">Website</a>
+      <button class="btn-vote" onclick="vote(this)"><span class="heart">&#9825;</span> Favorite <span class="vote-count"></span></button>
+    </div>
+  </div>
+</div>
+
+<div class="card" data-id="ballynahinch">
+  <div class="card-vis bg-bally">
+    <span class="icon">&#127984;</span>
+    <span class="name-overlay">Ballynahinch Castle Hotel</span>
+    <a class="photos-link" href="https://www.ballynahinch-castle.com/en/rooms" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg> Photos</a>
+  </div>
+  <div class="card-body">
+    <div class="badges"><span class="badge splurge">Splurge</span><span class="badge castle">Castle Hotel</span></div>
+    <div class="loc-tag">Recess, Connemara &mdash; ~1hr from Galway city</div>
+    <p>One of Ireland's most celebrated castle hotels. 700-acre estate, 350 acres of woodland below the Twelve Bens Mountains. Recently refurbished (2024). Salmon fishing, world-class restaurant. Above budget but one of the best castle stays in all of Ireland.</p>
+    <div class="info-grid">
+      <div class="info-cell"><div class="lbl">Price</div><div class="val price">~$250&ndash;400+ / night</div></div>
+      <div class="info-cell"><div class="lbl">Rooms</div><div class="val">3 rooms (48 total)</div></div>
+      <div class="info-cell"><div class="lbl">Vibe</div><div class="val">World-class luxury</div></div>
+      <div class="info-cell"><div class="lbl">Note</div><div class="val">Above budget, iconic</div></div>
+    </div>
+    <div class="card-btns">
+      <a class="btn btn-go" href="https://www.ballynahinch-castle.com/en/rooms" target="_blank">View Rooms</a>
+      <a class="btn btn-alt" href="https://www.tripadvisor.com/Hotel_Review-g33496493-d212635-Reviews-Ballynahinch_Castle_Hotel-Ballynahinch_County_Galway_Western_Ireland.html" target="_blank">TripAdvisor</a>
+      <button class="btn-vote" onclick="vote(this)"><span class="heart">&#9825;</span> Favorite <span class="vote-count"></span></button>
+    </div>
+  </div>
+</div>
+
+<div class="cat-label">Charming B&amp;B</div>
+
+<div class="card" data-id="quayhouse">
+  <div class="card-vis bg-quay">
+    <span class="icon">&#9875;</span>
+    <span class="name-overlay">The Quay House</span>
+    <a class="photos-link" href="https://thequayhouse.com" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg> Photos</a>
+  </div>
+  <div class="card-body">
+    <div class="badges"><span class="badge bb">B&amp;B</span></div>
+    <div class="loc-tag">Clifden, Connemara &mdash; Harbour-front, 7 min walk to town</div>
+    <p>200-year-old harbourmaster's house turned boutique B&amp;B. 14 unique rooms, most with harbour views. Antique-filled with fireplaces &mdash; pure old Ireland charm. Clifden is ~1hr 15min from Galway city but closer to Kylemore Abbey.</p>
+    <div class="info-grid">
+      <div class="info-cell"><div class="lbl">Price</div><div class="val price">~$170 / room / night</div></div>
+      <div class="info-cell"><div class="lbl">Rooms</div><div class="val">3 separate rooms</div></div>
+      <div class="info-cell"><div class="lbl">Vibe</div><div class="val">Historic, antique-filled</div></div>
+    </div>
+    <div class="card-btns">
+      <a class="btn btn-go" href="https://thequayhouse.com" target="_blank">Website</a>
+      <a class="btn btn-alt" href="https://thequayhouse.com/bed-breakfast-rates/" target="_blank">Rates</a>
+      <button class="btn-vote" onclick="vote(this)"><span class="heart">&#9825;</span> Favorite <span class="vote-count"></span></button>
+    </div>
+  </div>
+</div>
+
+<div class="cat-label">Whole-Castle Rentals</div>
+
+<div class="card" data-id="cahercastle">
+  <div class="card-vis bg-caher">
+    <span class="icon">&#128081;</span>
+    <span class="name-overlay">Cahercastle</span>
+    <a class="photos-link" href="https://www.airbnb.com/rooms/658697" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg> Photos</a>
+  </div>
+  <div class="card-body">
+    <div class="badges"><span class="badge rental">Airbnb</span></div>
+    <div class="loc-tag">County Galway &mdash; ~30 min from Galway city</div>
+    <p>600-year-old castle, most-visited Airbnb in Europe. Restored turret, living room, dining room. Only sleeps ~4, so this would be a fun one-couple side experience rather than the group base.</p>
+    <div class="info-grid">
+      <div class="info-cell"><div class="lbl">Price</div><div class="val price">~&euro;180 / night</div></div>
+      <div class="info-cell"><div class="lbl">Rooms</div><div class="val">1 couple (sleeps 4)</div></div>
+      <div class="info-cell"><div class="lbl">Vibe</div><div class="val">600-yr-old castle</div></div>
+    </div>
+    <div class="card-btns">
+      <a class="btn btn-go" href="https://www.airbnb.com/rooms/658697" target="_blank">Airbnb</a>
+      <button class="btn-vote" onclick="vote(this)"><span class="heart">&#9825;</span> Favorite <span class="vote-count"></span></button>
+    </div>
+  </div>
+</div>
+
+<div class="card" data-id="carraigin">
+  <div class="card-vis bg-carraig">
+    <span class="icon">&#127984;</span>
+    <span class="name-overlay">Carraigin Castle</span>
+    <a class="photos-link" href="https://www.airbnb.com/county-galway-ireland/stays/castles" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg> Photos</a>
+  </div>
+  <div class="card-body">
+    <div class="badges"><span class="badge group">Group Pick</span><span class="badge rental">Airbnb</span></div>
+    <div class="loc-tag">Lough Corrib, County Galway</div>
+    <p>13th-century lakeside castle with 6 bedrooms, sleeps 10&ndash;12. Seven acres of lawns and woodland on the shores of Lough Corrib. The whole group under one roof in a real castle.</p>
+    <div class="info-grid">
+      <div class="info-cell"><div class="lbl">Price</div><div class="val price">Check Airbnb</div></div>
+      <div class="info-cell"><div class="lbl">Rooms</div><div class="val">6 BR, sleeps 10&ndash;12</div></div>
+      <div class="info-cell"><div class="lbl">Vibe</div><div class="val">13th-c. lakeside castle</div></div>
+    </div>
+    <div class="card-btns">
+      <a class="btn btn-go" href="https://www.airbnb.com/county-galway-ireland/stays/castles" target="_blank">Search Castles</a>
+      <button class="btn-vote" onclick="vote(this)"><span class="heart">&#9825;</span> Favorite <span class="vote-count"></span></button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ==================== KILLARNEY ==================== -->
+<div id="killarney">
+<div class="loc-header">
+  <h2>Killarney</h2>
+  <span class="nights">2 nights &middot; Jul 10&ndash;12</span>
+</div>
+<p class="loc-desc">Base for Ring of Kerry, Killarney National Park, and golf.</p>
+
+<div class="cat-label">Castle &amp; Manor Hotels</div>
+
+<div class="card" data-id="cahernane">
+  <div class="card-vis bg-cahernane">
+    <span class="icon">&#127984;</span>
+    <span class="name-overlay">Cahernane House Hotel</span>
+    <a class="photos-link" href="https://www.cahernane.com/gallery" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg> Photos</a>
+  </div>
+  <div class="card-body">
+    <div class="badges"><span class="badge pick">Top Pick</span><span class="badge manor">Manor Hotel</span></div>
+    <div class="loc-tag">Killarney &mdash; Edge of National Park, 15 min walk to town</div>
+    <p>4-star boutique manor at the entrance to Killarney National Park. Built 1877, tree-lined driveway, ivy-covered facade. Manor House rooms (historic), Garden Wing (tranquil), Coach House Suites (spacious). Walk to town or straight into the park.</p>
+    <div class="info-grid">
+      <div class="info-cell"><div class="lbl">Price</div><div class="val price">~$185&ndash;250 / night</div></div>
+      <div class="info-cell"><div class="lbl">Rooms</div><div class="val">3 separate rooms</div></div>
+      <div class="info-cell"><div class="lbl">Vibe</div><div class="val">Elegant Victorian manor</div></div>
+      <div class="info-cell"><div class="lbl">Location</div><div class="val">National Park entrance</div></div>
+    </div>
+    <div class="card-btns">
+      <a class="btn btn-go" href="https://www.cahernane.com" target="_blank">Website</a>
+      <a class="btn btn-alt" href="https://www.cahernane.com/gallery" target="_blank">Gallery</a>
+      <button class="btn-vote" onclick="vote(this)"><span class="heart">&#9825;</span> Favorite <span class="vote-count"></span></button>
+    </div>
+  </div>
+</div>
+
+<div class="card" data-id="ballyseede">
+  <div class="card-vis bg-ballyseede">
+    <span class="icon">&#127984;</span>
+    <span class="name-overlay">Ballyseede Castle</span>
+    <a class="photos-link" href="https://www.ballyseedecastle.com" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg> Photos</a>
+  </div>
+  <div class="card-body">
+    <div class="badges"><span class="badge castle">Castle Hotel</span></div>
+    <div class="loc-tag">Tralee &mdash; ~30 min drive from Killarney</div>
+    <p>One of the few affordable real castle hotels in Ireland. Doric columns, marble fireplaces, award-winning restaurant. In Tralee (30 min from Killarney), but if sleeping in a proper castle matters &mdash; this is the one.</p>
+    <div class="info-grid">
+      <div class="info-cell"><div class="lbl">Price</div><div class="val price">~$150&ndash;300 / night</div></div>
+      <div class="info-cell"><div class="lbl">Rooms</div><div class="val">3 separate rooms</div></div>
+      <div class="info-cell"><div class="lbl">Vibe</div><div class="val">Real castle, old-world</div></div>
+      <div class="info-cell"><div class="lbl">Trade-off</div><div class="val">30 min from Killarney</div></div>
+    </div>
+    <div class="card-btns">
+      <a class="btn btn-go" href="https://www.ballyseedecastle.com" target="_blank">Website</a>
+      <a class="btn btn-alt" href="https://www.tripadvisor.com/Hotel_Review-g186613-d212896-Reviews-Ballyseede_Castle_Hotel-Tralee_County_Kerry.html" target="_blank">TripAdvisor</a>
+      <button class="btn-vote" onclick="vote(this)"><span class="heart">&#9825;</span> Favorite <span class="vote-count"></span></button>
+    </div>
+  </div>
+</div>
+
+<div class="cat-label">Charming B&amp;B</div>
+
+<div class="card" data-id="castlelodge">
+  <div class="card-vis bg-castlelodge">
+    <span class="icon">&#127968;</span>
+    <span class="name-overlay">Castle Lodge Killarney</span>
+    <a class="photos-link" href="https://www.castlelodgekillarney.ie" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg> Photos</a>
+  </div>
+  <div class="card-body">
+    <div class="badges"><span class="badge bb">B&amp;B</span></div>
+    <div class="loc-tag">Killarney &mdash; Town centre, beside National Park gates</div>
+    <p>Family-run guest house in the heart of Killarney beside the National Park entrance. Walkable to everything. Great budget-friendly option with a prime location for Ring of Kerry.</p>
+    <div class="info-grid">
+      <div class="info-cell"><div class="lbl">Price</div><div class="val price">~$130&ndash;200 / night</div></div>
+      <div class="info-cell"><div class="lbl">Rooms</div><div class="val">3 separate rooms</div></div>
+      <div class="info-cell"><div class="lbl">Vibe</div><div class="val">Classic Irish B&amp;B</div></div>
+    </div>
+    <div class="card-btns">
+      <a class="btn btn-go" href="https://www.castlelodgekillarney.ie" target="_blank">Website</a>
+      <button class="btn-vote" onclick="vote(this)"><span class="heart">&#9825;</span> Favorite <span class="vote-count"></span></button>
+    </div>
+  </div>
+</div>
+
+<div class="cat-label">Whole-House Rental</div>
+
+<div class="card" data-id="kerrycastle">
+  <div class="card-vis bg-kerry">
+    <span class="icon">&#127969;</span>
+    <span class="name-overlay">Kerry Castle Estate</span>
+    <a class="photos-link" href="https://www.dreamexoticrentals.com/properties/Europe/Ireland/vacation-rental-Ireland-kerry.htm" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg> Photos</a>
+  </div>
+  <div class="card-body">
+    <div class="badges"><span class="badge group">Group Pick</span><span class="badge rental">Vacation Rental</span></div>
+    <div class="loc-tag">5 miles west of Killarney, off the Ring of Kerry</div>
+    <p>Georgian house on 40 acres of woodland overlooking the River Laune. 4 king bedrooms with ensuites, plus an adjacent cottage with 3 more bedrooms. Room for everyone in one private estate.</p>
+    <div class="info-grid">
+      <div class="info-cell"><div class="lbl">Price</div><div class="val price">Check for rates</div></div>
+      <div class="info-cell"><div class="lbl">Rooms</div><div class="val">4 BR + 3 BR cottage</div></div>
+      <div class="info-cell"><div class="lbl">Vibe</div><div class="val">Private Georgian estate</div></div>
+    </div>
+    <div class="card-btns">
+      <a class="btn btn-go" href="https://www.dreamexoticrentals.com/properties/Europe/Ireland/vacation-rental-Ireland-kerry.htm" target="_blank">View Property</a>
+      <button class="btn-vote" onclick="vote(this)"><span class="heart">&#9825;</span> Favorite <span class="vote-count"></span></button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ==================== DUBLIN ==================== -->
+<div id="dublin">
+<div class="loc-header">
+  <h2>Dublin</h2>
+  <span class="nights">2 nights &middot; Jul 12&ndash;14</span>
+</div>
+<p class="loc-desc">Final stop &mdash; concert on Sunday, full day exploring Monday, then home/Scotland Tuesday.</p>
+
+<div class="cat-label">Castle Hotels</div>
+
+<div class="card" data-id="clontarf">
+  <div class="card-vis bg-clontarf">
+    <span class="icon">&#127984;</span>
+    <span class="name-overlay">Clontarf Castle Hotel</span>
+    <a class="photos-link" href="https://www.clontarfcastle.ie" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg> Photos</a>
+  </div>
+  <div class="card-body">
+    <div class="badges"><span class="badge pick">Top Pick</span><span class="badge castle">Castle Hotel</span></div>
+    <div class="loc-tag">Clontarf, Dublin &mdash; 10 min from city centre</div>
+    <p>Nearest castle hotel to Dublin centre. 12th-century castle site blended with 18th-century manor and modern hotel. Stone turrets, arched windows, stone lions, stunning gardens. 10 minutes from Temple Bar.</p>
+    <div class="info-grid">
+      <div class="info-cell"><div class="lbl">Price</div><div class="val price">~$180&ndash;300 / night</div></div>
+      <div class="info-cell"><div class="lbl">Rooms</div><div class="val">3 separate rooms</div></div>
+      <div class="info-cell"><div class="lbl">Vibe</div><div class="val">12th-c. castle + modern</div></div>
+      <div class="info-cell"><div class="lbl">Location</div><div class="val">10 min to city centre</div></div>
+    </div>
+    <div class="card-btns">
+      <a class="btn btn-go" href="https://www.clontarfcastle.ie" target="_blank">Website</a>
+      <a class="btn btn-alt" href="https://www.tripadvisor.com/Hotel_Review-g186605-d212688-Reviews-Clontarf_Castle_Hotel-Dublin_County_Dublin.html" target="_blank">TripAdvisor</a>
+      <button class="btn-vote" onclick="vote(this)"><span class="heart">&#9825;</span> Favorite <span class="vote-count"></span></button>
+    </div>
+  </div>
+</div>
+
+<div class="card" data-id="barberstown">
+  <div class="card-vis bg-barbers">
+    <span class="icon">&#127984;</span>
+    <span class="name-overlay">Barberstown Castle</span>
+    <a class="photos-link" href="https://www.barberstowncastle.ie" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg> Photos</a>
+  </div>
+  <div class="card-body">
+    <div class="badges"><span class="badge castle">Castle Hotel</span></div>
+    <div class="loc-tag">Straffan, Co. Kildare &mdash; ~30 min from Dublin centre &amp; airport</div>
+    <p>13th-century castle, 55 individually decorated rooms across Elizabethan and Georgian wings. 20 acres of gardens. Michelin-recommended restaurant. Real castle feel just outside the city.</p>
+    <div class="info-grid">
+      <div class="info-cell"><div class="lbl">Price</div><div class="val price">~$150&ndash;300 / night</div></div>
+      <div class="info-cell"><div class="lbl">Rooms</div><div class="val">3 rooms (55 total)</div></div>
+      <div class="info-cell"><div class="lbl">Vibe</div><div class="val">13th-century, elegant</div></div>
+      <div class="info-cell"><div class="lbl">Dining</div><div class="val">Michelin-recommended</div></div>
+    </div>
+    <div class="card-btns">
+      <a class="btn btn-go" href="https://www.barberstowncastle.ie" target="_blank">Website</a>
+      <button class="btn-vote" onclick="vote(this)"><span class="heart">&#9825;</span> Favorite <span class="vote-count"></span></button>
+    </div>
+  </div>
+</div>
+
+<div class="cat-label">Boutique Guesthouses</div>
+
+<div class="card" data-id="kilronan">
+  <div class="card-vis bg-kilronan">
+    <span class="icon">&#127968;</span>
+    <span class="name-overlay">Kilronan House</span>
+    <a class="photos-link" href="https://www.kilronanhouse.com" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg> Photos</a>
+  </div>
+  <div class="card-body">
+    <div class="badges"><span class="badge pick">Top Pick</span><span class="badge bb">B&amp;B</span></div>
+    <div class="loc-tag">Adelaide Road &mdash; 5 min walk to Grafton St &amp; St Stephen's Green</div>
+    <p>Award-winning Georgian townhouse B&amp;B. Michelin Guide &ldquo;Top 100 Places to Stay in Ireland.&rdquo; Resident chef, legendary breakfasts. Quiet leafy street, steps from everything.</p>
+    <div class="info-grid">
+      <div class="info-cell"><div class="lbl">Price</div><div class="val price">~$150&ndash;220 / night</div></div>
+      <div class="info-cell"><div class="lbl">Rooms</div><div class="val">3 separate rooms</div></div>
+      <div class="info-cell"><div class="lbl">Vibe</div><div class="val">Georgian, Michelin-listed</div></div>
+      <div class="info-cell"><div class="lbl">Location</div><div class="val">Heart of Dublin</div></div>
+    </div>
+    <div class="card-btns">
+      <a class="btn btn-go" href="https://www.kilronanhouse.com" target="_blank">Website</a>
+      <button class="btn-vote" onclick="vote(this)"><span class="heart">&#9825;</span> Favorite <span class="vote-count"></span></button>
+    </div>
+  </div>
+</div>
+
+<div class="card" data-id="number31">
+  <div class="card-vis bg-num31">
+    <span class="icon">&#127968;</span>
+    <span class="name-overlay">Number 31</span>
+    <a class="photos-link" href="https://www.number31.ie" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg> Photos</a>
+  </div>
+  <div class="card-body">
+    <div class="badges"><span class="badge bb">B&amp;B</span></div>
+    <div class="loc-tag">Leeson Close, Dublin 2 &mdash; Near St Stephen's Green</div>
+    <p>Design-forward Georgian guesthouse with a famous sunken lounge, secluded garden, and organic breakfasts. More boutique hotel than traditional B&amp;B &mdash; a hidden gem behind a mews entrance in central Dublin.</p>
+    <div class="info-grid">
+      <div class="info-cell"><div class="lbl">Price</div><div class="val price">~$170&ndash;260 / night</div></div>
+      <div class="info-cell"><div class="lbl">Rooms</div><div class="val">3 separate rooms</div></div>
+      <div class="info-cell"><div class="lbl">Vibe</div><div class="val">Design-forward, hidden gem</div></div>
+    </div>
+    <div class="card-btns">
+      <a class="btn btn-go" href="https://www.number31.ie" target="_blank">Website</a>
+      <button class="btn-vote" onclick="vote(this)"><span class="heart">&#9825;</span> Favorite <span class="vote-count"></span></button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ==================== RECS ==================== -->
+<div class="recs">
+  <h3>Suggested Combos</h3>
+  <div class="rec">
+    <div class="rec-name">Castle Vibes All The Way</div>
+    <div class="rec-desc">Glenlo Abbey (Galway) &rarr; Cahernane House (Killarney) &rarr; Clontarf Castle (Dublin). Castle or manor at every stop, all in budget.</div>
+  </div>
+  <div class="rec">
+    <div class="rec-name">Everyone Under One Roof</div>
+    <div class="rec-desc">Carraigin Castle Airbnb (Galway, 6BR) &rarr; Kerry Castle Estate (Killarney, 4BR + cottage) &rarr; Kilronan House B&amp;B (Dublin).</div>
+  </div>
+  <div class="rec">
+    <div class="rec-name">Save Money for Pubs</div>
+    <div class="rec-desc">The Quay House (Galway/Clifden) &rarr; Castle Lodge (Killarney) &rarr; Kilronan House (Dublin). All well under budget.</div>
+  </div>
+  <div class="rec">
+    <div class="rec-name">One Big Splurge Night</div>
+    <div class="rec-desc">One night at Ballynahinch Castle (Galway) for the jaw-drop + Glenlo Abbey for the other two &rarr; Cahernane (Killarney) &rarr; Clontarf Castle (Dublin).</div>
+  </div>
+  <div class="rec">
+    <div class="rec-name">Good to Know</div>
+    <div class="rec-desc">July is peak season &mdash; book soon. Email ahead to confirm a crib for the baby. Killarney has great golf courses (Killarney Golf &amp; Fishing Club, Beaufort). Glenlo Abbey in Galway has its own course too.</div>
+  </div>
+</div>
+
+</div>
+
+<div class="footer">Ireland 2026</div>
+
+<script>
+  // Simple in-memory vote tracking
+  var votes = {};
+
+  function vote(btn) {
+    var card = btn.closest('.card');
+    var id = card.getAttribute('data-id');
+    var heart = btn.querySelector('.heart');
+    var countEl = btn.querySelector('.vote-count');
+
+    if (btn.classList.contains('voted')) {
+      btn.classList.remove('voted');
+      heart.innerHTML = '\u2661';
+      votes[id] = Math.max(0, (votes[id] || 1) - 1);
+    } else {
+      btn.classList.add('voted');
+      heart.innerHTML = '\u2665';
+      votes[id] = (votes[id] || 0) + 1;
+    }
+    countEl.textContent = votes[id] > 0 ? votes[id] : '';
+  }
+</script>
+
+</body>
+</html>
